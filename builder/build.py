@@ -20,6 +20,7 @@ CATS = ["Fashion", "Home", "Kitchen & Dining", "Beauty", "Tech", "Gifts"]
 
 # slug, folder, name, category, asin (None = Amazon search link), search words, gift?
 PRODUCTS = [
+    ("christmas-cookie-cutters", "christmas-cookie-cutters", "Christmas Cookie Cutter Set, 18 Pieces", "Kitchen & Dining", "B0CYHBXGJ5", "", True),
     ("stanley-quencher", "stanley-quencher-tumbler", "Stanley Quencher H2.0 40 oz Tumbler", "Kitchen & Dining", None, "Stanley Quencher H2.0 40 oz Chili Red", True),
     ("medicube-eye-patches", "medicube-eye-patches", "medicube PDRN Pink Collagen Eye Patches", "Beauty", None, "medicube PDRN Pink caffeine collagen eye patches", True),
     ("homehacks-laundry-hampers", "homehacks-laundry-hampers", "HomeHacks Large Laundry Hampers, 2-Pack", "Home", "B09KT67BL1", "", False),
