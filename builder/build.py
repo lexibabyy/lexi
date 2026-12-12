@@ -20,6 +20,7 @@ CATS = ["Fashion", "Home", "Kitchen & Dining", "Beauty", "Tech", "Gifts"]
 
 # slug, folder, name, category, asin (None = Amazon search link), search words, gift?
 PRODUCTS = [
+    ("shein-black-top-skort-set", "shein-black-top-skort-set", "Avenne Black Square Neck Top & Denim Skort Set", "Fashion", None, "", False),
     ("shein-lace-shorts-pajama-set", "shein-lace-shorts-pajama-set", "Côtesoire Pink Lace Trim Shorts Pajama Set", "Fashion", None, "", True),
     ("shein-pink-pajama-set", "shein-pink-pajama-set", "DAZY Pink 2-in-1 Lace Top & Straight Leg Pajama Set", "Fashion", None, "", True),
     ("shein-lace-trim-tee", "shein-lace-trim-tee", "IslaSuriya Burgundy Lace Trim Short Sleeve Tee", "Fashion", None, "", True),
@@ -62,6 +63,7 @@ PRODUCTS = [
 
 # Alexis's own affiliate short links (carry the digitalsoulsb-20 tag). Override the built URL.
 LINKS = {
+    "shein-black-top-skort-set": "https://onelink.shein.com/64/6b0mjja6fzm0?ismg_ol=6J3wvG32fr2_01_KOC-C",
     "shein-lace-shorts-pajama-set": "https://onelink.shein.com/64/6b0ll84uw1zi?ismg_ol=6m1IwCKF9Iw_01_KOC-C",
     "shein-pink-pajama-set": "https://onelink.shein.com/64/6b0lfixm7xnf?ismg_ol=H5GZaIQ4ape_01_KOC-C",
     "shein-lace-trim-tee": "https://onelink.shein.com/64/6b0kid7y15is?ismg_ol=4Nsmciv5y6S_01_KOC-C",
@@ -101,6 +103,11 @@ LINKS = {
 
 # Products without a pin-copy file: hand-written copy.
 MANUAL = {
+    "shein-black-top-skort-set": dict(
+        title="Black Top Denim Skirt Outfit",
+        descs=["The easy black top + denim skirt outfit for fall, already matched for you. A slim fit long sleeve top with a French square neckline, paired with a high waist navy denim skort with a front slit and built-in shorts underneath.",
+               "Wear it with sneakers for class or everyday, add knee high boots and a trench for fall, or tights and loafers for a casual work outfit."],
+        tags="black top denim skirt outfit, denim skirt outfit fall, skort outfit autumn, square neck top outfit ideas, denim skirt outfit casual, fall outfit inspo, black top denim skirt and boots, casual outfit ideas"),
     "shein-lace-shorts-pajama-set": dict(
         title="Pink Lace Pajama Set Aesthetic",
         descs=["The soft pink pajama set that makes slow mornings feel a little romantic. A relaxed button front shirt with a classic notch collar and delicate lace on the sleeves, paired with easy shorts with a lace hem and a tiny bow at the waist.",
@@ -134,6 +141,7 @@ AFF_NOTE = "Some links on this site are affiliate links (Amazon and SHEIN), so I
 # Products sold on another store. slug -> store name. Everything else is "Amazon".
 # A SHEIN product: add it to PRODUCTS (asin None), put its affiliate link in LINKS, and list it here.
 STORE = {
+    "shein-black-top-skort-set": "SHEIN",
     "shein-lace-shorts-pajama-set": "SHEIN",
     "shein-pink-pajama-set": "SHEIN",
     "shein-lace-trim-tee": "SHEIN",
