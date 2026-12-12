@@ -20,6 +20,7 @@ CATS = ["Fashion", "Home", "Kitchen & Dining", "Beauty", "Tech", "Gifts"]
 
 # slug, folder, name, category, asin (None = Amazon search link), search words, gift?
 PRODUCTS = [
+    ("cotton-craft-linen-napkins", "cotton-craft-linen-napkins", "COTTON CRAFT Pure Linen Napkins, Set of 12", "Kitchen & Dining", "B00HFSNB3S", "", True),
     ("antique-gold-clock", "antique-gold-clock", "Antique Gold Table Clock with Dome", "Home", "B0BDMC9X5G", "", True),
     ("portofino-cutting-board", "portofino-cutting-board", "PortoFino Acacia Wood Cutting Board", "Kitchen & Dining", "B07432BMY6", "", True),
     ("christmas-cookie-cutters", "christmas-cookie-cutters", "Christmas Cookie Cutter Set, 18 Pieces", "Kitchen & Dining", "B0CYHBXGJ5", "", True),
@@ -56,6 +57,7 @@ PRODUCTS = [
 
 # Alexis's own affiliate short links (carry the digitalsoulsb-20 tag). Override the built URL.
 LINKS = {
+    "cotton-craft-linen-napkins": "https://link.amazon/B04BVpnew",
     "antique-gold-clock": "https://link.amazon/B0eFkaLKS",
     "portofino-cutting-board": "https://link.amazon/B01jazBLk",
     "christmas-cookie-cutters": "https://link.amazon/B03htF05l",
