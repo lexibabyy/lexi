@@ -20,6 +20,7 @@ CATS = ["Fashion", "Home", "Kitchen & Dining", "Beauty", "Tech", "Gifts"]
 
 # slug, folder, name, category, asin (None = Amazon search link), search words, gift?
 PRODUCTS = [
+    ("shein-lace-shorts-pajama-set", "shein-lace-shorts-pajama-set", "Côtesoire Pink Lace Trim Shorts Pajama Set", "Fashion", None, "", True),
     ("shein-pink-pajama-set", "shein-pink-pajama-set", "DAZY Pink 2-in-1 Lace Top & Straight Leg Pajama Set", "Fashion", None, "", True),
     ("shein-lace-trim-tee", "shein-lace-trim-tee", "IslaSuriya Burgundy Lace Trim Short Sleeve Tee", "Fashion", None, "", True),
     ("shein-pink-halter-dress", "shein-pink-halter-dress", "Skyraze Dusty Pink Lace Halter Dress", "Fashion", None, "", True),
@@ -61,6 +62,7 @@ PRODUCTS = [
 
 # Alexis's own affiliate short links (carry the digitalsoulsb-20 tag). Override the built URL.
 LINKS = {
+    "shein-lace-shorts-pajama-set": "https://onelink.shein.com/64/6b0ll84uw1zi?ismg_ol=6m1IwCKF9Iw_01_KOC-C",
     "shein-pink-pajama-set": "https://onelink.shein.com/64/6b0lfixm7xnf?ismg_ol=H5GZaIQ4ape_01_KOC-C",
     "shein-lace-trim-tee": "https://onelink.shein.com/64/6b0kid7y15is?ismg_ol=4Nsmciv5y6S_01_KOC-C",
     "shein-pink-halter-dress": "https://onelink.shein.com/64/6b0ji8ykszsc?ismg_ol=7JeSAwZfozt_01_KOC-C",
@@ -99,6 +101,11 @@ LINKS = {
 
 # Products without a pin-copy file: hand-written copy.
 MANUAL = {
+    "shein-lace-shorts-pajama-set": dict(
+        title="Pink Lace Pajama Set Aesthetic",
+        descs=["The soft pink pajama set that makes slow mornings feel a little romantic. A relaxed button front shirt with a classic notch collar and delicate lace on the sleeves, paired with easy shorts with a lace hem and a tiny bow at the waist.",
+               "Light and comfy for lazy weekends, coffee in bed and warm nights. Coquette loungewear that looks put together, and a sweet gift for her."],
+        tags="pajama set aesthetic, lace pajama set, pink pajama shorts, pajama set aesthetic shorts, cute lace pajama sets, pink pajama shorts aesthetic, lace pajama set shorts, pajama set aesthetic cute"),
     "shein-pink-pajama-set": dict(
         title="Pink Pajama Set Aesthetic",
         descs=["The soft pink pajama set that feels like a cozy night in. A slim fit long sleeve top with a lace-trimmed white layer peeking out at the neckline, a little bow and button placket, paired with relaxed straight leg pajama pants with a white drawstring waist.",
@@ -127,6 +134,7 @@ AFF_NOTE = "Some links on this site are affiliate links (Amazon and SHEIN), so I
 # Products sold on another store. slug -> store name. Everything else is "Amazon".
 # A SHEIN product: add it to PRODUCTS (asin None), put its affiliate link in LINKS, and list it here.
 STORE = {
+    "shein-lace-shorts-pajama-set": "SHEIN",
     "shein-pink-pajama-set": "SHEIN",
     "shein-lace-trim-tee": "SHEIN",
     "shein-pink-halter-dress": "SHEIN",
