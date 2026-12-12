@@ -20,6 +20,7 @@ CATS = ["Fashion", "Home", "Kitchen & Dining", "Beauty", "Tech", "Gifts"]
 
 # slug, folder, name, category, asin (None = Amazon search link), search words, gift?
 PRODUCTS = [
+    ("shein-pink-halter-dress", "shein-pink-halter-dress", "Skyraze Dusty Pink Lace Halter Dress", "Fashion", None, "", True),
     ("dii-christmas-dish-towels", "dii-christmas-dish-towels", "DII Christmas Dish Towels, Set of 3", "Kitchen & Dining", "B07SR11TN6", "", True),
     ("cotton-craft-linen-napkins", "cotton-craft-linen-napkins", "COTTON CRAFT Pure Linen Napkins, Set of 12", "Kitchen & Dining", "B00HFSNB3S", "", True),
     ("antique-gold-clock", "antique-gold-clock", "Antique Gold Table Clock with Dome", "Home", "B0BDMC9X5G", "", True),
@@ -58,6 +59,7 @@ PRODUCTS = [
 
 # Alexis's own affiliate short links (carry the digitalsoulsb-20 tag). Override the built URL.
 LINKS = {
+    "shein-pink-halter-dress": "https://onelink.shein.com/64/6b0ji8ykszsc?ismg_ol=7JeSAwZfozt_01_KOC-C",
     "dii-christmas-dish-towels": "https://link.amazon/B00jzCt2H",
     "cotton-craft-linen-napkins": "https://link.amazon/B04BVpnew",
     "antique-gold-clock": "https://link.amazon/B0eFkaLKS",
@@ -93,6 +95,11 @@ LINKS = {
 
 # Products without a pin-copy file: hand-written copy.
 MANUAL = {
+    "shein-pink-halter-dress": dict(
+        title="Dusty Pink Halter Dress Outfit",
+        descs=["The dusty pink halter dress for garden parties, brunch dates and soft girl city days. Suede-look mini with a lace-trimmed V neckline, covered buttons down the front and a fitted waist that flares into an A-line skirt.",
+               "Pair it with a black chain bag for the city or a straw tote for a picnic. Pink dress outfit ideas that feel romantic but still classy."],
+        tags="pink halter dress outfit, garden party dress outfit, dusty pink dress outfit, pink dress outfit ideas, lace dress classy, pink mini dress aesthetic, pink halter dress mini, garden party dress aesthetic"),
     "christmas-plaid-dress": dict(
         title="The Christmas Dress Everyone Asks About",
         descs=["A plaid babydoll dress with puff sleeves and a sweet bow that makes holiday parties, family photos and Christmas dinner easy. Pair it with tights and loafers or ankle boots, then add a cozy coat for the walk over.",
@@ -106,6 +113,7 @@ AFF_NOTE = "Some links on this site are affiliate links (Amazon and SHEIN), so I
 # Products sold on another store. slug -> store name. Everything else is "Amazon".
 # A SHEIN product: add it to PRODUCTS (asin None), put its affiliate link in LINKS, and list it here.
 STORE = {
+    "shein-pink-halter-dress": "SHEIN",
 }
 
 # Products whose images/copy aren't in a pin folder: folder may be any folder of PNG/JPG images;
