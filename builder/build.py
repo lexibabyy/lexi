@@ -20,6 +20,7 @@ CATS = ["Fashion", "Home", "Kitchen & Dining", "Beauty", "Tech", "Gifts"]
 
 # slug, folder, name, category, asin (None = Amazon search link), search words, gift?
 PRODUCTS = [
+    ("portofino-cutting-board", "portofino-cutting-board", "PortoFino Acacia Wood Cutting Board", "Kitchen & Dining", "B07432BMY6", "", True),
     ("christmas-cookie-cutters", "christmas-cookie-cutters", "Christmas Cookie Cutter Set, 18 Pieces", "Kitchen & Dining", "B0CYHBXGJ5", "", True),
     ("stanley-quencher", "stanley-quencher-tumbler", "Stanley Quencher H2.0 40 oz Tumbler", "Kitchen & Dining", None, "Stanley Quencher H2.0 40 oz Chili Red", True),
     ("medicube-eye-patches", "medicube-eye-patches", "medicube PDRN Pink Collagen Eye Patches", "Beauty", None, "medicube PDRN Pink caffeine collagen eye patches", True),
@@ -54,6 +55,7 @@ PRODUCTS = [
 
 # Alexis's own affiliate short links (carry the digitalsoulsb-20 tag). Override the built URL.
 LINKS = {
+    "portofino-cutting-board": "https://link.amazon/B01jazBLk",
     "christmas-cookie-cutters": "https://link.amazon/B03htF05l",
     "stanley-quencher": "https://link.amazon/B0fPPGRHw",
     "libbey-vineyard-reserve": "https://link.amazon/B0axOKZwI",
