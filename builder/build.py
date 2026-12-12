@@ -10,7 +10,7 @@ SRC, OUT = sys.argv[1], sys.argv[2]
 
 SITE = {
     "name": "Digitals Souls",
-    "tagline": "Amazon finds for home, style and gifting",
+    "tagline": "Amazon & SHEIN finds for home, style and gifting",
     "pinterest": "https://www.pinterest.com/digitalsoulsbyana/",
     # Amazon Associates tracking ID, e.g. "digitalsouls-20". Every Shop button uses it.
     "tag": "digitalsoulsb-20",
@@ -101,6 +101,15 @@ MANUAL = {
 }
 
 DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
+AFF_NOTE = "Some links on this site are affiliate links (Amazon and SHEIN), so I may earn a small commission at no extra cost to you."
+
+# Products sold on another store. slug -> store name. Everything else is "Amazon".
+# A SHEIN product: add it to PRODUCTS (asin None), put its affiliate link in LINKS, and list it here.
+STORE = {
+}
+
+# Products whose images/copy aren't in a pin folder: folder may be any folder of PNG/JPG images;
+# give copy in MANUAL (title, descs, tags).
 E = html.escape
 
 
@@ -142,14 +151,14 @@ def head(title, desc, depth, canon=""):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
-<meta name="claude:search" content="An affiliate shop website of curated Amazon finds for fashion, home, kitchen, beauty and tech, linked from a Pinterest account. Visitors browse product cards by category, open a product page with its pins and click through to Amazon. Clean ivory and espresso editorial look with serif headings.">
+<meta name="claude:search" content="An affiliate shop website of curated Amazon and SHEIN finds for fashion, home, kitchen, beauty and tech, linked from a Pinterest account. Visitors browse product cards by category, open a product page with its pins and click through to Amazon or SHEIN. Clean ivory and espresso editorial look with serif headings.">
 <meta name="description" content="{E(desc)}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}style.css">
 </head><body>
-<p class="disc-top">{DISCLOSURE}</p>
+<p class="disc-top">{DISCLOSURE} Some links are affiliate links.</p>
 <header class="top"><div class="wrap bar">
 <a class="logo" href="{r}index.html">{E(SITE['name'])}</a>
 <nav><a href="{r}index.html#all">Shop</a><a href="{r}index.html#gifts">Gift ideas</a><a href="{r}disclosure.html">Disclosure</a><a href="{SITE['pinterest']}" rel="noopener" target="_blank">Pinterest</a></nav>
@@ -161,7 +170,7 @@ def foot(depth):
     r = "../" * depth
     return f"""<footer class="foot"><div class="wrap">
 <p class="logo">{E(SITE['name'])}</p>
-<p>{DISCLOSURE} Prices and availability are shown on Amazon and can change. <a href="{r}disclosure.html">Read the full disclosure</a>.</p>
+<p>{DISCLOSURE} {AFF_NOTE} Prices and availability are set by each store and can change. <a href="{r}disclosure.html">Read the full disclosure</a>.</p>
 <p class="small">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</p>
 </div></footer>
 <script src="{r}site.js"></script>
@@ -190,7 +199,7 @@ def main():
             m = MANUAL[slug]; descs, titles, tags = m["descs"], [m["title"]], m["tags"]
         else:
             descs, titles, tags = parse_copy(f"{d}/pin-titles-descriptions-tags.md")
-        pngs = sorted(x for x in os.listdir(d) if x.endswith(".png"))
+        pngs = sorted(x for x in os.listdir(d) if x.lower().endswith((".png", ".jpg", ".jpeg", ".webp")))
         order = {"salesy": 0, "editorial": 0, "informative": 1, "ugc": 2}
         pngs.sort(key=lambda x: next((v for k, v in order.items() if k in x), 0))
         if not pngs and os.path.exists(f"{here}/{slug}.png"):
@@ -201,18 +210,18 @@ def main():
             img(f"{d}/{pn}" if pn else f"{here}/{slug}.png", f"{OUT}/img/{out}")
             imgs.append(out)
         items.append(dict(slug=slug, name=name, cat=cat, gift=gift, imgs=imgs,
-                          url=LINKS.get(slug) or amazon_url(asin, words), asin=asin, descs=descs,
+                          url=LINKS.get(slug) or amazon_url(asin, words), asin=asin, store=STORE.get(slug, "Amazon"), descs=descs,
                           title=titles[0] if titles else name,
                           tags=[t.strip() for t in tags.split(",") if t.strip()][:8]))
 
     # home
     chips = "".join(f'<button class="chip" data-f="{cs(c)}">{E(c)}</button>' for c in CATS)
-    h = head(f"{SITE['name']} | {SITE['tagline']}", "Curated Amazon finds for home, style, kitchen and gifting, straight from our Pinterest boards.", 0)
+    h = head(f"{SITE['name']} | {SITE['tagline']}", "Curated Amazon and SHEIN finds for home, style, kitchen and gifting, straight from our Pinterest boards.", 0)
     feat = items[:3]
     h += f"""<main>
 <section class="hero"><div class="wrap hero-in">
-<div class="hero-txt"><h1>Amazon finds,<br><em>picked with care.</em></h1>
-<p>Every product you saw on our Pinterest lives here. Tap a find to see the details, then shop it on Amazon.</p>
+<div class="hero-txt"><h1>Pretty finds,<br><em>picked with care.</em></h1>
+<p>Every product you saw on our Pinterest lives here. Tap a find to see the details, then shop it on Amazon or SHEIN.</p>
 <a class="btn" href="#all">Browse all finds</a></div>
 <div class="hero-pics">{''.join(f'<a href="p/{p["slug"]}.html"><img src="img/{p["imgs"][0]}" alt="{E(p["name"])}"></a>' for p in feat)}</div>
 </div></section>
@@ -233,7 +242,9 @@ def main():
         gal = "".join(f'<figure><img src="../img/{i}" alt="{E(p["name"])} photo {n+1}"></figure>' for n, i in enumerate(p["imgs"]))
         dots = "" if len(p["imgs"]) < 2 else '<div class="gnav"><button class="prev" aria-label="Previous image">&#8249;</button><button class="next" aria-label="Next image">&#8250;</button></div>'
         tags = "".join(f"<li>{E(t)}</li>" for t in p["tags"])
-        shop = f'<a class="btn shop" href="{E(p["url"])}" target="_blank" rel="sponsored nofollow noopener">Shop on Amazon</a>'
+        shop = f'<a class="btn shop" href="{E(p["url"])}" target="_blank" rel="sponsored nofollow noopener">Shop on {p["store"]}</a>'
+        note = (f"{DISCLOSURE} Check the current price and sizes on Amazon." if p["store"] == "Amazon"
+                else f"This is a {p['store']} affiliate link: I may earn a small commission at no extra cost to you. Check the current price and sizes on {p['store']}.")
         pg = head(f"{p['name']} | {SITE['name']}", p["descs"][0][:155] if p["descs"] else p["name"], 1)
         pg += f"""<main class="wrap prod">
 <p class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#{cs(p['cat'])}">{E(p['cat'])}</a></p>
@@ -242,7 +253,7 @@ def main():
 <div class="info"><span class="cat">{E(p['cat'])}</span><h1>{E(p['name'])}</h1>
 <p class="lede">{E(p['title'])}</p>
 {shop}
-<p class="note">{DISCLOSURE} Check the current price and sizes on Amazon.</p>
+<p class="note">{note}</p>
 <div class="body">{body}</div>
 <ul class="tags">{tags}</ul>
 {shop}
@@ -257,9 +268,11 @@ def main():
     dp += f"""<main class="wrap legal"><h1>Affiliate disclosure</h1>
 <p>{E(SITE['name'])} is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p>
 <p>{DISCLOSURE} When you click a "Shop on Amazon" button and buy something, we may earn a small commission at no extra cost to you.</p>
-<p>Prices, ratings and availability are set by Amazon and can change at any time. The price shown on Amazon at the time of purchase is the one that applies.</p>
+<p>{E(SITE['name'])} is also a member of the SHEIN affiliate program. When you click a "Shop on SHEIN" button and buy something, we may earn a commission at no extra cost to you.</p>
+<p>We only share products we would pick for ourselves, and a commission never changes the price you pay.</p>
+<p>Prices, ratings and availability are set by Amazon and SHEIN and can change at any time. The price shown on Amazon at the time of purchase is the one that applies.</p>
 <h2>Privacy</h2>
-<p>This site has no accounts, forms or checkout. Amazon may use cookies when you follow a link to its site; see Amazon's privacy notice for details.</p>
+<p>This site has no accounts, forms or checkout. Amazon and SHEIN may use cookies when you follow a link to their sites; see each store's privacy notice for details.</p>
 </main>"""
     dp += foot(0)
     open(f"{OUT}/disclosure.html", "w").write(dp)
