@@ -53,6 +53,9 @@ PRODUCTS = [
 
 # Alexis's own affiliate short links (carry the digitalsoulsb-20 tag). Override the built URL.
 LINKS = {
+    "stanley-quencher": "https://link.amazon/B0fPPGRHw",
+    "libbey-vineyard-reserve": "https://link.amazon/B0axOKZwI",
+    "mccook-knife-set": "https://link.amazon/B08aKFJZ3",
     "songmics-rattan-hamper": "https://link.amazon/B0eQZq91L",
     "homehacks-laundry-hampers": "https://link.amazon/B0ikP518q",
     "vintage-vase-set": "https://link.amazon/A04jR8muv",
