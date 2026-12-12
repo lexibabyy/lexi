@@ -20,6 +20,7 @@ CATS = ["Fashion", "Home", "Kitchen & Dining", "Beauty", "Tech", "Gifts"]
 
 # slug, folder, name, category, asin (None = Amazon search link), search words, gift?
 PRODUCTS = [
+    ("shein-lace-trim-tee", "shein-lace-trim-tee", "IslaSuriya Burgundy Lace Trim Short Sleeve Tee", "Fashion", None, "", True),
     ("shein-pink-halter-dress", "shein-pink-halter-dress", "Skyraze Dusty Pink Lace Halter Dress", "Fashion", None, "", True),
     ("dii-christmas-dish-towels", "dii-christmas-dish-towels", "DII Christmas Dish Towels, Set of 3", "Kitchen & Dining", "B07SR11TN6", "", True),
     ("cotton-craft-linen-napkins", "cotton-craft-linen-napkins", "COTTON CRAFT Pure Linen Napkins, Set of 12", "Kitchen & Dining", "B00HFSNB3S", "", True),
@@ -59,6 +60,7 @@ PRODUCTS = [
 
 # Alexis's own affiliate short links (carry the digitalsoulsb-20 tag). Override the built URL.
 LINKS = {
+    "shein-lace-trim-tee": "https://onelink.shein.com/64/6b0kid7y15is?ismg_ol=4Nsmciv5y6S_01_KOC-C",
     "shein-pink-halter-dress": "https://onelink.shein.com/64/6b0ji8ykszsc?ismg_ol=7JeSAwZfozt_01_KOC-C",
     "dii-christmas-dish-towels": "https://link.amazon/B00jzCt2H",
     "cotton-craft-linen-napkins": "https://link.amazon/B04BVpnew",
@@ -95,6 +97,11 @@ LINKS = {
 
 # Products without a pin-copy file: hand-written copy.
 MANUAL = {
+    "shein-lace-trim-tee": dict(
+        title="Burgundy Lace Top Outfit",
+        descs=["The burgundy lace top that makes jeans and a coffee run look put together. A fitted ribbed tee with a deep V neckline edged in delicate lace, short sleeves and a cropped length that sits right at the waist of your jeans.",
+               "Style it with light-wash denim, a brown shoulder bag and a heart pendant for an easy casual outfit, or tuck it into a black skirt for date night. Burgundy top outfit ideas that feel feminine but still effortless."],
+        tags="burgundy top outfit, burgundy top with jeans, lace top outfit, lace top aesthetic, lace trim top outfit, burgundy top outfit casual, lace top styling, lace trimmed top outfit"),
     "shein-pink-halter-dress": dict(
         title="Dusty Pink Halter Dress Outfit",
         descs=["The dusty pink halter dress for garden parties, brunch dates and soft girl city days. Suede-look mini with a lace-trimmed V neckline, covered buttons down the front and a fitted waist that flares into an A-line skirt.",
@@ -113,6 +120,7 @@ AFF_NOTE = "Some links on this site are affiliate links (Amazon and SHEIN), so I
 # Products sold on another store. slug -> store name. Everything else is "Amazon".
 # A SHEIN product: add it to PRODUCTS (asin None), put its affiliate link in LINKS, and list it here.
 STORE = {
+    "shein-lace-trim-tee": "SHEIN",
     "shein-pink-halter-dress": "SHEIN",
 }
 
