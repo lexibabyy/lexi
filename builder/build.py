@@ -41,6 +41,7 @@ PRODUCTS = [
     ("nike-court-vision", "nike-court-vision", "Nike Women's Court Vision Low Next Nature", "Fashion", "B0FN7SFYWB", "", True),
     ("nike-calm-slides", "nike-calm-slides", "Nike Men's Calm 2.0 Slides", "Fashion", "B0FMN85S4C", "", True),
     ("columbia-benton-springs", "columbia-benton-springs", "Columbia Women's Benton Springs Fleece", "Fashion", "B01948PAOE", "", False),
+    ("christmas-plaid-dress", "pinterest-pins", "Yiulangde Plaid Christmas Babydoll Dress", "Fashion", "B0HQH3XZ6P", "", True),
     ("columbia-steens-mountain", "columbia-fleece", "Columbia Men's Steens Mountain Fleece", "Fashion", "B096SYWJ7S", "", True),
     ("kids-puffer-jacket", "kids-puffer-jacket", "Kids Hooded Puffer Jacket", "Fashion", "B07TNH788X", "", False),
     ("bedsure-faux-fur-throw", "bedsure-faux-fur-blanket", "Bedsure Faux Fur Sherpa Throw", "Home", None, "Bedsure faux fur sherpa throw blanket grey 50x60", True),
@@ -49,6 +50,42 @@ PRODUCTS = [
     ("jbl-quantum-headset", "jbl-quantum-headset", "JBL Quantum 100M2 Gaming Headset", "Tech", "B0DR3NH8JH", "", True),
     ("sony-noise-canceling-headphones", "sony-noise-canceling-headphones", "Sony Noise Canceling On-Ear Headphones", "Tech", "B00NG57H4S", "", True),
 ]
+
+# Alexis's own affiliate short links (carry the digitalsoulsb-20 tag). Override the built URL.
+LINKS = {
+    "songmics-rattan-hamper": "https://link.amazon/B0eQZq91L",
+    "homehacks-laundry-hampers": "https://link.amazon/B0ikP518q",
+    "vintage-vase-set": "https://link.amazon/A04jR8muv",
+    "joeyan-candy-jar": "https://link.amazon/B0dQMtoXy",
+    "libbey-classic-goblet": "https://link.amazon/B0dj23XfO",
+    "michael-kors-fringe-jacket": "https://link.amazon/B09HPYULT",
+    "prettygarden-wide-leg-pants": "https://link.amazon/B07EiPLIK",
+    "tortoise-shell-glasses": "https://link.amazon/B06LIzcNl",
+    "medicube-eye-patches": "https://link.amazon/B05lyi2C2",
+    "wiholl-vneck-sweater": "https://link.amazon/B0ggEWv1B",
+    "bedsure-faux-fur-throw": "https://link.amazon/B0chjFCEN",
+    "chloefu-rose-candle": "https://link.amazon/B08671Flk",
+    "sony-noise-canceling-headphones": "https://link.amazon/B0hGBCLYo",
+    "turelar-immersion-blender": "https://link.amazon/B0eGfnWxb",
+    "dream-pairs-tall-boots": "https://link.amazon/B0eypI7ut",
+    "aelfric-eden-sweater": "https://link.amazon/B0fjlDtI8",
+    "kids-puffer-jacket": "https://link.amazon/B0gikRD9h",
+    "ugg-ultra-mini-platform": "https://link.amazon/B0gzbXDO7",
+    "columbia-benton-springs": "https://link.amazon/B09y2lB2i",
+    "cloud-sherpa-throw": "https://link.amazon/B0ef3cakm",
+    "nike-court-vision": "https://link.amazon/B06p3gDsE",
+    "nike-calm-slides": "https://link.amazon/B0ddg2Sjs",
+    "christmas-plaid-dress": "https://link.amazon/B05UVERHb",
+}
+
+# Products without a pin-copy file: hand-written copy.
+MANUAL = {
+    "christmas-plaid-dress": dict(
+        title="The Christmas Dress Everyone Asks About",
+        descs=["A plaid babydoll dress with puff sleeves and a sweet bow that makes holiday parties, family photos and Christmas dinner easy. Pair it with tights and loafers or ankle boots, then add a cozy coat for the walk over.",
+               "One dress that works all season: dress it up for the office party or keep it simple with a cardigan for a December brunch."],
+        tags="christmas dress, plaid christmas dress, holiday party outfit, babydoll dress, christmas outfit ideas, family photo outfit, winter dress"),
+}
 
 DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 E = html.escape
@@ -136,7 +173,10 @@ def main():
     items = []
     for slug, folder, name, cat, asin, words, gift in PRODUCTS:
         d = f"{SRC}/{folder}"
-        descs, titles, tags = parse_copy(f"{d}/pin-titles-descriptions-tags.md")
+        if slug in MANUAL:
+            m = MANUAL[slug]; descs, titles, tags = m["descs"], [m["title"]], m["tags"]
+        else:
+            descs, titles, tags = parse_copy(f"{d}/pin-titles-descriptions-tags.md")
         pngs = sorted(x for x in os.listdir(d) if x.endswith(".png"))
         order = {"salesy": 0, "editorial": 0, "informative": 1, "ugc": 2}
         pngs.sort(key=lambda x: next((v for k, v in order.items() if k in x), 0))
@@ -148,7 +188,7 @@ def main():
             img(f"{d}/{pn}" if pn else f"{here}/{slug}.png", f"{OUT}/img/{out}")
             imgs.append(out)
         items.append(dict(slug=slug, name=name, cat=cat, gift=gift, imgs=imgs,
-                          url=amazon_url(asin, words), asin=asin, descs=descs,
+                          url=LINKS.get(slug) or amazon_url(asin, words), asin=asin, descs=descs,
                           title=titles[0] if titles else name,
                           tags=[t.strip() for t in tags.split(",") if t.strip()][:8]))
 
