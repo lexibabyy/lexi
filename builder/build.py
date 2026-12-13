@@ -20,6 +20,7 @@ CATS = ["Fashion", "Home", "Kitchen & Dining", "Beauty", "Tech", "Gifts"]
 
 # slug, folder, name, category, asin (None = Amazon search link), search words, gift?
 PRODUCTS = [
+    ("coolife-3-piece-luggage-set", "coolife-3-piece-luggage-set", "Coolife 3-Piece Hardshell Luggage Set, Onyx", "Fashion", "B0H33M7TBF", "", True),
     ("shein-black-top-skort-set", "shein-black-top-skort-set", "Avenne Black Square Neck Top & Denim Skort Set", "Fashion", None, "", False),
     ("shein-lace-shorts-pajama-set", "shein-lace-shorts-pajama-set", "Côtesoire Pink Lace Trim Shorts Pajama Set", "Fashion", None, "", True),
     ("shein-pink-pajama-set", "shein-pink-pajama-set", "DAZY Pink 2-in-1 Lace Top & Straight Leg Pajama Set", "Fashion", None, "", True),
@@ -63,6 +64,7 @@ PRODUCTS = [
 
 # Alexis's own affiliate short links (carry the digitalsoulsb-20 tag). Override the built URL.
 LINKS = {
+    "coolife-3-piece-luggage-set": "https://link.amazon/A0fAYyjef",
     "shein-black-top-skort-set": "https://onelink.shein.com/64/6b0mjja6fzm0?ismg_ol=6J3wvG32fr2_01_KOC-C",
     "shein-lace-shorts-pajama-set": "https://onelink.shein.com/64/6b0ll84uw1zi?ismg_ol=6m1IwCKF9Iw_01_KOC-C",
     "shein-pink-pajama-set": "https://onelink.shein.com/64/6b0lfixm7xnf?ismg_ol=H5GZaIQ4ape_01_KOC-C",
